@@ -25,9 +25,9 @@ BMWs with the **NBT head unit** (not NBT EVO), commonly including:
 - **Zero configuration**: flash to a TF card and plug in — Bluetooth and WiFi share the name `NBT-CarPlay`; pair once and it connects forever
 - **Stable**: based on the official Radxa Debian image, heavily stripped down — no desktop, no unrelated services, only what the bridge needs
 
-## Measured Speed (Radxa ZERO 3W + high-speed A1 TF card)
+## Measured Speed (Radxa ZERO 3W + high-speed TF card)
 
-> ⚠️ **TF card speed matters a lot**: the system boots from the TF card, so card speed directly affects boot time. The numbers above were measured with a high-speed card. Use a brand-name **A1/A2 high-speed card** (SanDisk/Samsung) — a cheap slow card can double boot time.
+> ⚠️ **TF card speed matters a lot**: the system boots from the TF card, so card speed directly affects boot time. The numbers above were measured with a high-speed card. Use a brand-name **high-speed card** (SanDisk/Samsung, look for Class 10 / U3 / A2 ratings) — a cheap slow card can double boot time.
 
 | Milestone | Final release v2026.12.08 | Stock Radxa OS |
 |---|---|---|
@@ -43,7 +43,7 @@ BMWs with the **NBT head unit** (not NBT EVO), commonly including:
 | Item | Notes |
 |---|---|
 | Radxa ZERO 3W | 1GB or 2GB RAM both fine (~170 CNY) |
-| TF card | 8GB+, A1/A2 rated brand card recommended — card speed affects boot time |
+| TF card | 8GB+, brand-name high-speed card recommended — card speed directly affects boot time |
 | USB Type-C cable | connects the board's OTG port to the car's USB port |
 
 ## Download & Flashing
