@@ -72,9 +72,6 @@ A：CarPlay 必须插在车上才能完成认证（板子要和车机通信）�
 **Q：支持 Android 手机吗？**
 A：无线 Android Auto 不需要这个板子——NBT 项目本身支持用成品适配器（如 E-Boda AA30）。本镜像专为无线 CarPlay 设计。
 
-**Q：板子供电？**
-A：ZERO 3W 有两个 Type-C 口，OTG 口连车机 USB 同时取电，一般单线就够；供电不足时另一个口接车载充电器。
-
 更多问题见 [docs/常见问题.md](docs/常见问题.md)。
 
 ## 致谢
