@@ -32,7 +32,7 @@ BMWs with the **NBT head unit** (not NBT EVO), commonly including:
 | Power-on → head unit shows connected | **~18 s** | — |
 | Connected → CarPlay screen | ~15 s (fixed handshake time between head unit and iPhone — no solution can compress this) | — |
 | Power-on → CarPlay screen | **~32 s** | — |
-| Re-entry reconnect | fully automatic | — |
+| Re-entry reconnect | ~20 s, fully automatic (~5 s discovery + ~15 s fixed handshake) | — |
 
 > The 18→32 s gap is the NBT head unit negotiating with the iPhone — no bridge solution can compress it. Everything on the board side has already been optimized.
 
