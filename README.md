@@ -6,7 +6,7 @@
 
 **实际体验：钥匙一解锁，USB 就有电，板子自动开机。等你坐进车里点火，CarPlay 界面基本已经直接显示在屏幕上——全程不用掏手机，不用点任何按键，和原厂无线 CarPlay 体验一致。**
 
-配合开源项目 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) 使用。这两个项目让宝马 NBT 主机原生运行 CarPlay / Android Auto，但车机本身只支持有线连接。本镜像把一块 170 元左右的 Radxa ZERO 3W 小板子变成"无线桥"：iPhone 无线连板子，板子通过 USB 模拟有线 CarPlay 接入车机，实现**上车自动连接无线 CarPlay，手机全程不用掏出来**。
+配合车机端开源项目使用：**推荐中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)**（仪表中文导航、菜单汉化、按键定制、倒车花屏修复，一键安装），也兼容原版 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)。这两个项目让宝马 NBT 主机原生运行 CarPlay / Android Auto，但车机本身只支持有线连接。本镜像把一块 170 元左右的 Radxa ZERO 3W 小板子变成"无线桥"：iPhone 无线连板子，板子通过 USB 模拟有线 CarPlay 接入车机，实现**上车自动连接无线 CarPlay，手机全程不用掏出来**。
 
 ## 支持车型
 
@@ -16,7 +16,7 @@
 - 5系 F10/F11/F18（2013–2016）
 - X3 F25、X5 F15、X1 E84 等同时期 E/F 底盘车型
 
-> 前提：车机已刷入 valinet 或 JayJay 版 nbt-android-auto（有线 CarPlay 已能用）。刷车机的方法见原项目文档。
+> 前提：车机已刷入 CarPlay 程序（有线已能用）。推荐直接刷中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)，exe一键安装+全中文教程。
 
 ## 特点
 
