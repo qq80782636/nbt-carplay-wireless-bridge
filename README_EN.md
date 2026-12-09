@@ -30,6 +30,7 @@ BMWs with the **NBT head unit** (not NBT EVO), commonly including:
 | Milestone | Final release v2026.12.08 | Stock Radxa OS |
 |---|---|---|
 | Power-on → head unit shows connected | **~18 s** | — |
+| Connected → CarPlay screen | ~15 s (fixed handshake time between head unit and iPhone — no solution can compress this) | — |
 | Power-on → CarPlay screen | **~32 s** | — |
 | Re-entry reconnect | fully automatic | — |
 
