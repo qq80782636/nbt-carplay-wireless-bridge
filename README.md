@@ -1,5 +1,7 @@
 # NBT-CarPlay 无线桥接镜像
 
+[English README](README_EN.md)
+
 **让老款宝马用上无线 CarPlay** —— 刷进 Radxa ZERO 3W 小板子的即插即用系统镜像。
 
 配合开源项目 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) 使用。这两个项目让宝马 NBT 主机原生运行 CarPlay / Android Auto，但车机本身只支持有线连接。本镜像把一块几十块钱的小板子变成"无线桥"：iPhone 无线连板子，板子通过 USB 模拟有线 CarPlay 接入车机，实现**上车自动连接无线 CarPlay，手机全程不用掏出来**。
