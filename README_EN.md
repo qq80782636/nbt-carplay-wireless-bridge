@@ -4,7 +4,7 @@
 
 **Real-world experience: the moment you unlock the car, USB power comes on and the board boots. By the time you sit down and start the engine, the CarPlay screen is already up — your phone never leaves your pocket, and you never touch a single button. Just like factory wireless CarPlay.**
 
-Designed to work with [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto). Those projects bring CarPlay / Android Auto to BMW NBT head units, but the head unit itself only supports **wired** connections. This image turns a cheap single-board computer into a "wireless bridge": your iPhone connects to the board wirelessly, and the board emulates a wired CarPlay connection to the head unit over USB. The result: **CarPlay connects automatically every time you get in the car — your phone never leaves your pocket.**
+Designed to work with [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto). Those projects bring CarPlay / Android Auto to BMW NBT head units, but the head unit itself only supports **wired** connections. This image turns a ~170 CNY (~$25) Radxa ZERO 3W board into a "wireless bridge": your iPhone connects to the board wirelessly, and the board emulates a wired CarPlay connection to the head unit over USB. The result: **CarPlay connects automatically every time you get in the car — your phone never leaves your pocket.**
 
 [中文文档](README.md)
 
