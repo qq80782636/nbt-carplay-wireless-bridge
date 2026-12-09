@@ -2,6 +2,8 @@
 
 **Wireless CarPlay for older BMWs** — a ready-to-flash system image for the Radxa ZERO 3W board.
 
+**Real-world experience: the moment you unlock the car, USB power comes on and the board boots. By the time you sit down and start the engine, the CarPlay screen is already up — your phone never leaves your pocket, and you never touch a single button. Just like factory wireless CarPlay.**
+
 Designed to work with [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto). Those projects bring CarPlay / Android Auto to BMW NBT head units, but the head unit itself only supports **wired** connections. This image turns a cheap single-board computer into a "wireless bridge": your iPhone connects to the board wirelessly, and the board emulates a wired CarPlay connection to the head unit over USB. The result: **CarPlay connects automatically every time you get in the car — your phone never leaves your pocket.**
 
 [中文文档](README.md)
@@ -19,7 +21,7 @@ BMWs with the **NBT head unit** (not NBT EVO), commonly including:
 ## Features
 
 - **Fast boot**: hotspot up in ~21 seconds from power-on; in-car measured **~18 s to "connected" on the head unit, ~32 s to the CarPlay screen**
-- **Fast reconnect**: automatic reconnection every time you enter the car
+- **Seamless experience**: the board powers on as soon as you unlock the car; CarPlay is already up by the time you start the engine — zero interaction needed
 - **Zero configuration**: flash to a TF card and plug in — Bluetooth and WiFi share the name `NBT-CarPlay`; pair once and it connects forever
 - **Stable**: based on the official Radxa Debian image, heavily stripped down — no desktop, no unrelated services, only what the bridge needs
 
