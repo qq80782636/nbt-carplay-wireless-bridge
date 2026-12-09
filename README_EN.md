@@ -29,7 +29,6 @@ BMWs with the **NBT head unit** (not NBT EVO), commonly including:
 
 | Milestone | Final release v2026.12.08 | Stock Radxa OS |
 |---|---|---|
-| Power-on → WiFi hotspot visible | ~21 s | 40+ s |
 | Power-on → head unit shows connected | **~18 s** | — |
 | Power-on → CarPlay screen | **~32 s** | — |
 | Re-entry reconnect | fully automatic | — |
