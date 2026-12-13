@@ -1,6 +1,8 @@
 # NBT-CarPlay 无线桥接 · 一键写入工具
 
-[English README](README_EN.md)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/Lang-English-blue)](README_EN.md)
+
+> 🇺🇸 **English version here: [README_EN.md](README_EN.md)**
 
 **让老款宝马用上无线 CarPlay** —— 一键写入工具 + 即插即用桥接镜像，把一块 Radxa ZERO 3W 小Radxa ZERO 3W 主板变成无线 CarPlay 桥。
 

@@ -1,6 +1,8 @@
 # NBT Wireless CarPlay Bridge · One-Click Writer
 
-[中文 README](README.md)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/Lang-English-blue)](README_EN.md)
+
+> 🇨🇳 **中文版在此：[README.md](README.md)**
 
 **Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
