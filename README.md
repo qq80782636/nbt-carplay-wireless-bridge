@@ -4,6 +4,7 @@
 
 
 
+> **Notice (2026-12-13): a new drop-fix release is coming soon** — rebuilt on the proven kernel of the original system for rock-solid stability. Hold off flashing the current release; the new build will be published here within days.
 **Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
 **The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
