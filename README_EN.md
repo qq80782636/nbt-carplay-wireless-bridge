@@ -1,93 +1,97 @@
-# NBT-CarPlay Wireless Bridge Image
+# NBT Wireless CarPlay Bridge · One-Click Writer
 
-**Wireless CarPlay for older BMWs** — a ready-to-flash system image for the Radxa ZERO 3W board.
+[中文 README](README.md)
 
-**Real-world experience: the moment you unlock the car, USB power comes on and the board boots. By the time you sit down and start the engine, the CarPlay screen is already up — your phone never leaves your pocket, and you never touch a single button. Just like factory wireless CarPlay.**
+**Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
-Designed to work with [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto). Those projects bring CarPlay / Android Auto to BMW NBT head units, but the head unit itself only supports **wired** connections. This image turns a ~170 CNY (~$25) Radxa ZERO 3W board into a "wireless bridge": your iPhone connects to the board wirelessly, and the board emulates a wired CarPlay connection to the head unit over USB. The result: **CarPlay connects automatically every time you get in the car — your phone never leaves your pocket.**
+**The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
 
-[中文文档](README.md)
+Works with the head-unit-side open source projects: **the Chinese-enhanced edition [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn) is recommended**, and it is also compatible with the original [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto).
 
-## Supported Vehicles
+## One-Click Writer (new, 2026-12-13)
 
-BMWs with the **NBT head unit** (not NBT EVO), commonly including:
+No extraction, no Rufus, no third-party tools — **download one exe, pick the drive, click once, done**.
+
+![English UI](docs/images/writer-en.png)
+
+- **Zero setup**: the bridge image is embedded in the program; single portable file, works on Windows 7–11
+- **Bilingual**: switch between Chinese and English with one click (top-right corner)
+- **Safe by design**: auto-detects USB drives, double confirmation before writing, live progress and logs
+- **Clean**: the image is encrypted inside the exe, decrypted in memory and streamed straight to the TF card — nothing ever touches your disk
+
+![中文界面](docs/images/writer-cn.png)
+
+**Grab `NBT-CarPlay-Bridge-Writer.exe` from [Releases](../../releases) and run it as administrator.**
+
+> Open-source notes: the full writer source lives in [writer/](writer/). The image encryption key is redacted and the image itself is not part of this repo — genuine images are distributed only through the official exe in Releases.
+
+## Supported cars
+
+BMW models with the **NBT** head unit (not NBT EVO), commonly:
 
 - 3 Series F30/F31/F35 (2012–2015)
 - 5 Series F10/F11/F18 (2013–2016)
-- X3 F25, X5 F15, X1 E84 and other E/F-chassis models of the same era
+- X3 F25, X5 F15, X1 E84 and other E/F-chassis cars of the same era
 
-> Prerequisite: your NBT head unit must already run valinet's or JayJay's nbt-android-auto (i.e. wired CarPlay already works). See the upstream project docs for head-unit flashing.
+> Prerequisite: the head unit already runs wired CarPlay (via the nbt-android-auto project).
 
-## Features
+## Highlights
 
-- **Fast boot**: hotspot up in ~21 seconds from power-on; in-car measured **~18 s to "connected" on the head unit, ~32 s to the CarPlay screen**
-- **Seamless experience**: the board powers on as soon as you unlock the car; CarPlay is already up by the time you start the engine — zero interaction needed
-- **Zero configuration**: flash to a TF card and plug in — Bluetooth and WiFi share the name `NBT-CarPlay`; pair once and it connects forever
-- **Stable**: based on the official Radxa Debian image, heavily stripped down — no desktop, no unrelated services, only what the bridge needs
+- **Faster than the head unit**: ready in ~10 seconds from power-on — the bridge is up before the iDrive screen finishes booting
+- **Seamless**: fully automatic on cold and warm starts, indistinguishable from factory wireless CarPlay
+- **Zero audio compromise**: no latency, no quality loss compared to wired CarPlay
+- **Zero configuration**: flash the TF card, plug in, pair the iPhone once — automatic forever after
 
-## Measured Speed (Radxa ZERO 3W + high-speed TF card)
+## Measured speed (Radxa ZERO 3W + high-speed TF card)
 
-> ⚠️ **TF card speed matters a lot**: the system boots from the TF card, so card speed directly affects boot time. The numbers above were measured with a high-speed card. Use a brand-name **high-speed card** (SanDisk/Samsung, look for Class 10 / U3 / A2 ratings) — a cheap slow card can double boot time.
-
-| Milestone | Final release v2026.12.08 | Stock Radxa OS |
+| Metric | Latest | Early version |
 |---|---|---|
-| Power-on → head unit shows connected | **~18 s** | — |
-| Connected → CarPlay screen | ~15 s (fixed handshake time between head unit and iPhone — no solution can compress this) | — |
-| Power-on → CarPlay screen | **~32 s** | — |
-| Re-entry reconnect | ~20 s, fully automatic (~5 s discovery + ~15 s fixed handshake) | — |
+| Power-on → Bluetooth/hotspot ready | **~10 s** | 21 s |
+| Power-on → CarPlay on screen | Faster than the head unit boot itself | — |
 
-> The 18→32 s gap is the NBT head unit negotiating with the iPhone — no bridge solution can compress it. Everything on the board side has already been optimized.
+> ⚠️ **TF card speed matters**: use a brand-name high-speed card (look for A2 / U3 ratings). Cheap slow cards will noticeably slow down boot.
 
-## Hardware (approx. $25-30 total)
+## Hardware list (~$30 total)
 
 | Item | Notes |
 |---|---|
-| Radxa ZERO 3W | 1GB or 2GB RAM both fine (~170 CNY) |
-| TF card | 8GB+, brand-name high-speed card recommended — card speed directly affects boot time |
-| USB Type-C cable | connects the board's OTG port to the car's USB port |
+| Radxa ZERO 3W | with or without pin header, non-eMMC version with TF slot |
+| TF card | brand-name high-speed (A2 recommended) |
+| TF card reader | for flashing the image |
+| USB-A to USB-C cable | connects the board's OTG port to the car |
+| 3D-printed case | optional |
 
-## Download & Flashing
+## Flashing & usage
 
-Download the latest image from [Releases](../../releases). **Rufus can flash the `.img.xz` file directly — no need to decompress.**
+**Flash in 3 steps:**
+1. Insert the TF card into a reader connected to your PC, open the writer (as administrator)
+2. Pick the card's drive from the dropdown, click "Write Now" and wait
+3. Move the card into the board (if Windows asks to format the card, **always click Cancel**)
 
-Detailed guide (Chinese): [docs/刷机教程.md](docs/刷机教程.md)
+**First use in 3 steps:**
+1. Connect the board to the car's USB port via the OTG port
+2. iPhone Settings → General → CarPlay → Available Cars — **forget the old car**
+3. Pair Bluetooth with `NBT-CarPlay`, join WiFi as prompted — wireless CarPlay starts
 
-Quick steps:
-1. Insert TF card reader, open [Rufus](https://rufus.ie/) as administrator
-2. Select your TF card (double-check the capacity!), choose the downloaded `nbt-aggr2.img.xz`
-3. Click Start, wait for "READY"
-4. If Windows asks to format the drive — **always click Cancel**
-5. Insert the card into the board, plug the board into the car's USB, pair `NBT-CarPlay` in iPhone Bluetooth settings
+Afterwards everything is automatic.
 
-**Important**: if you previously used wired CarPlay, you must first remove the old vehicle in iPhone Settings → General → CarPlay ("Forget This Car"), otherwise pairing will fail.
-
-## How It Works
+## How it works
 
 ```
-iPhone 〈Bluetooth pairing + WiFi data〉 Radxa ZERO 3W 〈USB-emulated wired CarPlay〉 NBT head unit
+iPhone 〈Bluetooth pairing + WiFi data〉 Radxa ZERO 3W 〈USB emulating wired CarPlay〉 NBT head unit
 ```
 
-The board broadcasts CarPlay pairing information over Bluetooth. Once the iPhone joins the board's 5GHz WiFi hotspot, the board bridges the wireless CarPlay traffic to the head unit through a USB NCM network interface. To the head unit it looks exactly like a wired connection. See [docs/技术细节.md](docs/技术细节.md) (Chinese) for boot-time optimization analysis.
+The board advertises CarPlay pairing over Bluetooth; the iPhone joins the board's 5GHz WiFi hotspot, and the board bridges wireless CarPlay traffic onto the USB network interface feeding the head unit. To the car, it is indistinguishable from a cable. The system is a hand-crafted, ultra-minimal Buildroot Linux (~50 MB) — kernel and boot scripts optimized byte by byte for boot speed.
 
-## FAQ
+## Support the project
 
-**Q: Can't find the hotspot/Bluetooth after powering on?**
-A: It should appear within 30 seconds. If it doesn't, the system failed to boot — reflash, try another TF card, or use the backup image.
-
-**Q: Bluetooth pairs but CarPlay never appears?**
-A: Most common cause: stale wired-CarPlay vehicle record on the iPhone. Remove it in Settings → General → CarPlay, then re-pair in the car. Also note pairing must be done with the board plugged into the car, not at home.
-
-**Q: Does it support Android phones?**
-A: Wireless Android Auto doesn't need this board — the NBT project supports off-the-shelf adapters (e.g. E-Boda AA30). This image is purpose-built for wireless CarPlay.
-
-More in [docs/常见问题.md](docs/常见问题.md) (Chinese).
+Free and open source. If it helped you, tips are welcome via [Ko-fi](https://ko-fi.com/80782636).
 
 ## Credits
 
-- [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) — the original NBT CarPlay/Android Auto project and designer of the wireless bridge approach
-- [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) — fork with CarPlay instrument-cluster navigation
-- Based on the official Radxa Debian image
+- [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) — the original NBT CarPlay/Android Auto project, designer of the wireless bridge scheme
+- [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) — Chinese-friendly fork with cluster navigation support
 
-## Disclaimer & License
+## Disclaimer & license
 
-Built on Debian Linux and various open-source components. For research and educational use only. Not affiliated with BMW or Apple. Flash at your own risk. Documentation in this repository is MIT-licensed; components inside the image retain their original licenses.
+For learning and research only. Not affiliated with BMW or Apple. Flash at your own risk. Documentation and writer source in this repo are MIT-licensed; components inside the image keep their original licenses.

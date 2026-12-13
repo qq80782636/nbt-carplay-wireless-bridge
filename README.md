@@ -1,12 +1,29 @@
-# NBT-CarPlay 无线桥接镜像
+# NBT-CarPlay 无线桥接 · 一键写入工具
 
 [English README](README_EN.md)
 
-**让老款宝马用上无线 CarPlay** —— 刷进 Radxa ZERO 3W 小板子的即插即用系统镜像。
+**让老款宝马用上无线 CarPlay** —— 一键写入工具 + 即插即用桥接镜像，把一块 Radxa ZERO 3W 小板子变成无线 CarPlay 桥。
 
-**实际体验：钥匙一解锁，USB 就有电，板子自动开机。等你坐进车里点火，CarPlay 界面基本已经直接显示在屏幕上——全程不用掏手机，不用点任何按键，和原厂无线 CarPlay 体验一致。**
+**实际体验：钥匙一解锁，USB 就有电，板子自动开机。等你坐进车里点火，CarPlay 已经直接显示在屏幕上——全程不用掏手机，不用点任何按键。经过 74 个版本迭代优化，冷启动速度快于车机开机，比插线还快。**
 
-配合车机端开源项目使用：**推荐中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)**（仪表中文导航、菜单汉化、按键定制、倒车花屏修复，一键安装），也兼容原版 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)。这两个项目让宝马 NBT 主机原生运行 CarPlay / Android Auto，但车机本身只支持有线连接。本镜像把一块 170 元左右的 Radxa ZERO 3W 小板子变成"无线桥"：iPhone 无线连板子，板子通过 USB 模拟有线 CarPlay 接入车机，实现**上车自动连接无线 CarPlay，手机全程不用掏出来**。
+配合车机端开源项目使用：**推荐中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)**（仪表中文导航、菜单汉化、按键定制、一键安装），也兼容原版 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)。
+
+## 一键写入工具（2026.12.13 全新发布）
+
+不用解压、不用 Rufus、不用任何第三方软件——**下载一个 exe，选盘，点一下，完事**。
+
+![中文界面](docs/images/writer-cn.png)
+
+- **开箱即用**：镜像已内嵌在程序里，单文件免安装，Win7–Win11 通用
+- **中英双语**：右上角一键切换界面语言
+- **防呆设计**：自动识别 USB 盘、写入前二次确认、全程进度与日志
+- **安全干净**：镜像加密内嵌，内存中解密直写 TF 卡，不在硬盘落任何临时文件
+
+![English UI](docs/images/writer-en.png)
+
+**去 [Releases](../../releases) 下载 `NBT-CarPlay-Bridge-Writer.exe`，右键管理员运行即可。**
+
+> 开源说明：写入器完整源码在 [writer/](writer/) 目录。镜像加密密钥已脱敏、镜像文件不随仓库发布——正版镜像只通过 Release 里的官方 exe 分发。
 
 ## 支持车型
 
@@ -16,48 +33,49 @@
 - 5系 F10/F11/F18（2013–2016）
 - X3 F25、X5 F15、X1 E84 等同时期 E/F 底盘车型
 
-> 前提：车机已刷入 CarPlay 程序（有线已能用）。推荐直接刷中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)，exe一键安装+全中文教程。
+> 前提：车机已刷入 CarPlay 程序（有线已能用）。推荐直接刷中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)。
 
 ## 特点
 
-- **开机快**：冷启动约 21 秒开出热点，实测上车通电 **18 秒车机显示已连接、32 秒进入 CarPlay 界面**
-- **无缝体验**：钥匙解锁车辆时 USB 即通电，板子提前开机；坐进车里点火时 CarPlay 已就位，无需掏手机、无需任何操作
-- **零配置**：烧录到 TF 卡插上就用，蓝牙/WiFi 同名 `NBT-CarPlay`，iPhone 配对一次终身自动连
-- **稳定**：基于 Radxa 官方 Debian 深度裁剪，砍掉桌面及全部无关组件，只跑桥接必需服务
+- **快于车机**：冷启动约 10 秒就位，车机自己还没开完机，桥已经准备好了
+- **无感连接**：冷热启动全程自动，上车即连，体验和原厂无线 CarPlay 一致
+- **音质零损耗**：对比有线 CarPlay 无延迟、无衰减，体验完全一致
+- **零配置**：写入 TF 卡插上就用，iPhone 配对一次终身自动连
 
 ## 实测速度（Radxa ZERO 3W + 高速 TF 卡）
 
-> ⚠️ **TF 卡速度非常关键**：系统从 TF 卡启动，卡速直接影响开机时间。上面数据用的是高速卡实测。请务必使用闪迪/三星等大牌 **高速卡（认准 Class 10 / U3 / A2 标识，杂牌慢卡别用）**——用杂牌慢卡，开机时间可能翻倍。
-
-| 项目 | 最终版 v2026.12.08 | 官方原版系统 |
+| 项目 | 最新版 | 早期版本 |
 |---|---|---|
-| 通电 → 车机显示已连接 | **约 18 秒** | — |
-| 已连接 → CarPlay 画面出现 | 约 15 秒（车机与手机握手固定耗时，任何方案都无法压缩） | — |
-| 通电 → CarPlay 画面出现 | **约 32 秒** | — |
-| 重新上车回连 | 约 20 秒全程自动（扫描发现约 5 秒 + 握手固定约 15 秒） | — |
+| 通电 → 蓝牙/热点就位 | **约 10 秒** | 21 秒 |
+| 通电 → CarPlay 画面出现 | 快于车机自身启动，上车即见 | — |
 
-> 其中 18→32 秒这段是 NBT 车机自己与 iPhone 握手的时间，任何方案都省不掉；板子本身已经把能压缩的都压缩了。
+> ⚠️ **TF 卡速度很关键**：请务必使用闪迪/三星等大牌高速卡（认准 A2 / U3 标识），杂牌慢卡会拖慢开机。
 
 ## 硬件清单（全部淘宝可买，总价约 200 元）
 
 | 硬件 | 说明 | 参考价 |
 |---|---|---|
-| Radxa ZERO 3W | 1GB 或 2GB 内存版本均可 | 约 170 元 |
-| TF 卡 | 8GB 以上，建议闪迪/三星等品牌高速卡，卡速直接影响开机速度，杂牌慢卡会让开机时间翻倍 | 约 20 元 |
-| USB Type-C 数据线 | 连板子 OTG 口和车机 USB 口 | 家里一般都有 |
+| 瑞莎 Radxa ZERO 3W | 有无排针都可以，无 eMMC 版本，可插 TF 卡 | 约 110–175 元 |
+| TF 卡 | 品牌高速卡（推荐 A2） | 约 20 元 |
+| TF 读卡器 | 写入镜像用 | 约 10 元 |
+| USB A to C 数据线 | 插板子 OTG 口连车机 | 家里一般都有 |
+| 3D 打印外壳 | 可选，美观防呆 | — |
 
-## 下载与刷机
+## 刷机与使用
 
-去 [Releases](../../releases) 下载最新版镜像，**Rufus 直接选 `.img.xz` 文件刷入即可，不用解压**。
+**刷机 3 步：**
+1. TF 卡插读卡器连电脑，打开写入工具（管理员运行）
+2. 下拉选 TF 卡对应盘符，点「一键写入」等完成
+3. 卡插进板子（Windows 提示格式化**一律点取消**）
 
-详细图文教程：[docs/刷机教程.md](docs/刷机教程.md)
+**首次使用 3 步：**
+1. 板子用 USB A to C 线插车机 USB 口（OTG 口朝板子）
+2. iPhone 设置 → 通用 → CarPlay 车载 → 可用的汽车，**忽略旧车**
+3. 蓝牙搜 `NBT-CarPlay` 配对，按提示连 WiFi，即进无线 CarPlay
 
-刷机 5 分钟速览：
-1. TF 卡插读卡器，打开 [Rufus](https://rufus.ie/zh/)
-2. 设备选 TF 卡（认准容量），引导类型选下载的 `nbt-aggr2.img.xz`
-3. 点开始，等显示"准备就绪"
-4. Windows 弹"需要格式化磁盘"**一律点取消**
-5. 卡插进板子，板子插车上 USB，iPhone 蓝牙搜 `NBT-CarPlay` 配对即可
+之后上车全自动，什么都不用管。
+
+详细图文教程：[docs/刷机教程.md](docs/刷机教程.md) ｜ 常见问题：[docs/常见问题.md](docs/常见问题.md) ｜ 技术细节：[docs/技术细节.md](docs/技术细节.md)
 
 ## 原理
 
@@ -65,27 +83,20 @@
 iPhone 〈蓝牙配对 + WiFi 数据〉 Radxa ZERO 3W 〈USB 模拟有线 CarPlay〉 NBT 车机
 ```
 
-板子通过蓝牙向 iPhone 广播 CarPlay 配对信息，iPhone 自动连上板子的 5GHz WiFi 热点后，板子把无线 CarPlay 流量桥接到 USB 网络接口传给车机。对车机来说，效果和插了一根线完全一样。技术细节与启动优化分析见 [docs/技术细节.md](docs/技术细节.md)。
+板子通过蓝牙向 iPhone 广播 CarPlay 配对信息，iPhone 自动连上板子的 5GHz WiFi 热点后，板子把无线 CarPlay 流量桥接到 USB 网络接口传给车机。对车机来说，效果和插了一根线完全一样。系统基于 Buildroot 手工定制的超精简 Linux（约 50MB），从内核到启动脚本为开机速度逐字节优化。
 
-## 常见问题
+## 打赏与支持
 
-**Q：在家插电搜不到热点/蓝牙？**
-A：半分钟内出现都正常。超过半分钟还没搜到就是没起来，重刷一次，或换卡，或刷备用版镜像。
+项目开源免费。如果帮到你，欢迎打赏支持持续迭代：
 
-**Q：连上蓝牙但不出 CarPlay？**
-A：最常见原因：**以前连过有线 CarPlay，旧车辆记录没删**。去「设置 → 通用 → CarPlay 车载」把旧车辆"忽略此车辆"后再配对。另外配对必须在车上进行，别在家提前配。
-
-**Q：支持 Android 手机吗？**
-A：无线 Android Auto 不需要这个板子——NBT 项目本身支持用成品适配器（如 E-Boda AA30）。本镜像专为无线 CarPlay 设计。
-
-更多问题见 [docs/常见问题.md](docs/常见问题.md)。
+- 微信/抖音：见写入器界面二维码
+- 海外用户：[Ko-fi](https://ko-fi.com/80782636)
 
 ## 致谢
 
 - [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) —— NBT 主机 CarPlay/Android Auto 原版项目，无线桥接方案的设计者
 - [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) —— 支持 CarPlay 仪表导航的中文友好分支
-- Radxa 官方 Debian 系统为本镜像基础
 
 ## 免责与协议
 
-本镜像基于 Debian Linux 及若干开源组件构建，仅用于学习研究，与宝马官方、Apple 公司无任何关联。刷机有风险，操作需自担。仓库文档以 MIT 协议发布，镜像内各组件遵循其原有开源协议。
+本项目仅用于学习研究，与宝马官方、Apple 公司无任何关联。刷机有风险，操作需自担。仓库文档与写入器源码以 MIT 协议发布，镜像内各组件遵循其原有开源协议。
