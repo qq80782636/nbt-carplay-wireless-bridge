@@ -2,9 +2,9 @@
 
 [English README](README_EN.md)
 
-**让老款宝马用上无线 CarPlay** —— 一键写入工具 + 即插即用桥接镜像，把一块 Radxa ZERO 3W 小板子变成无线 CarPlay 桥。
+**让老款宝马用上无线 CarPlay** —— 一键写入工具 + 即插即用桥接镜像，把一块 Radxa ZERO 3W 小Radxa ZERO 3W 主板变成无线 CarPlay 桥。
 
-**实际体验：钥匙一解锁，USB 就有电，板子自动开机。等你坐进车里点火，CarPlay 已经直接显示在屏幕上——全程不用掏手机，不用点任何按键。经过 74 个版本迭代优化，冷启动速度快于车机开机，比插线还快。**
+**实际体验：钥匙一解锁，USB 就有电，Radxa ZERO 3W 主板自动开机。等你坐进车里点火，CarPlay 已经直接显示在屏幕上——全程不用掏手机，不用点任何按键。经过 74 个版本迭代优化，冷启动速度快于车机开机，比插线还快。**
 
 配合车机端开源项目使用：**推荐中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)**（仪表中文导航、菜单汉化、按键定制、一键安装），也兼容原版 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)。
 
@@ -58,7 +58,7 @@
 | 瑞莎 Radxa ZERO 3W | 有无排针都可以，无 eMMC 版本，可插 TF 卡 | 约 110–175 元 |
 | TF 卡 | 品牌高速卡（推荐 A2） | 约 20 元 |
 | TF 读卡器 | 写入镜像用 | 约 10 元 |
-| USB A to C 数据线 | 插板子 OTG 口连车机 | 家里一般都有 |
+| USB A to C 数据线 | 插Radxa ZERO 3W 主板 OTG 口连车机 | 家里一般都有 |
 | 3D 打印外壳 | 可选，美观防呆 | — |
 
 ## 刷机与使用
@@ -66,10 +66,10 @@
 **刷机 3 步：**
 1. TF 卡插读卡器连电脑，打开写入工具（管理员运行）
 2. 下拉选 TF 卡对应盘符，点「一键写入」等完成
-3. 卡插进板子（Windows 提示格式化**一律点取消**）
+3. 卡插进Radxa ZERO 3W 主板（Windows 提示格式化**一律点取消**）
 
 **首次使用 3 步：**
-1. 板子用 USB A to C 线插车机 USB 口（OTG 口朝板子）
+1. Radxa ZERO 3W 主板用 USB A to C 线插车机 USB 口
 2. iPhone 设置 → 通用 → CarPlay 车载 → 可用的汽车，**忽略旧车**
 3. 蓝牙搜 `NBT-CarPlay` 配对，按提示连 WiFi，即进无线 CarPlay
 
@@ -83,7 +83,7 @@
 iPhone 〈蓝牙配对 + WiFi 数据〉 Radxa ZERO 3W 〈USB 模拟有线 CarPlay〉 NBT 车机
 ```
 
-板子通过蓝牙向 iPhone 广播 CarPlay 配对信息，iPhone 自动连上板子的 5GHz WiFi 热点后，板子把无线 CarPlay 流量桥接到 USB 网络接口传给车机。对车机来说，效果和插了一根线完全一样。系统基于 Buildroot 手工定制的超精简 Linux（约 50MB），从内核到启动脚本为开机速度逐字节优化。
+Radxa ZERO 3W 主板通过蓝牙向 iPhone 广播 CarPlay 配对信息，iPhone 自动连上Radxa ZERO 3W 主板的 5GHz WiFi 热点后，Radxa ZERO 3W 主板把无线 CarPlay 流量桥接到 USB 网络接口传给车机。对车机来说，效果和插了一根线完全一样。系统基于 Buildroot 手工定制的超精简 Linux（约 50MB），从内核到启动脚本为开机速度逐字节优化。
 
 ## 打赏与支持
 

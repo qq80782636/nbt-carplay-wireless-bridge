@@ -38,7 +38,7 @@ def res_path(name):
 INTRO_CN = (
     '【这是什么】\n'
     'NBT 主机无线 CarPlay 升级方案。本工具把桥接器系统一键写入 TF 卡，\n'
-    '配合桥接板，让你的车从有线 CarPlay 升级为无线 CarPlay——\n'
+    '配合Radxa ZERO 3W 主板，让你的车从有线 CarPlay 升级为无线 CarPlay——\n'
     '比插线更快，冷热启动皆全程无感连接。\n'
     '对比有线 CarPlay：音质无延迟、无衰减，体验完全一致。\n'
     '\n'
@@ -48,14 +48,14 @@ INTRO_CN = (
     '【需要准备】\n'
     '① 瑞莎 Radxa ZERO 3W 迷你主板（有无排针都可以，无 eMMC 版本，可插 TF 卡）\n'
     '② 品牌高速 TF 卡（推荐 A2）  ③ TF 读卡器\n'
-    '④ USB A to C 数据线（插板子 OTG 口）  ⑤ 3D 打印外壳（可选）\n'
+    '④ USB A to C 数据线（插Radxa ZERO 3W 主板 OTG 口）  ⑤ 3D 打印外壳（可选）\n'
     '\n'
     '【怎么刷】\n'
     '① TF 卡插读卡器连电脑  ② 下方选择对应盘符  ③ 点「一键写入」等完成\n'
-    '④ 拔出 TF 卡插进桥接板（Windows 提示格式化一律点取消）\n'
+    '④ 拔出 TF 卡插进Radxa ZERO 3W 主板（Windows 提示格式化一律点取消）\n'
     '\n'
     '【怎么用】\n'
-    '① 桥接板用 USB A to C 线插车机 USB 口（OTG 口朝板子）\n'
+    '① Radxa ZERO 3W 主板用 USB A to C 线插车机 USB 口\n'
     '② 首次使用前：iPhone 设置 → 通用 → CarPlay 车载 → 可用的汽车，忽略旧车\n'
     '③ 手机蓝牙搜 NBT-CarPlay 配对，按提示连 WiFi，即进无线 CarPlay\n'
     '④ 之后上车全自动：冷启动约 10 秒连上，比车机开机还快，全程无感\n'
@@ -139,7 +139,7 @@ TR = {
                   'Write failed after {} bytes; disk may be damaged or in use'),
     'written': ('已写入 {:.0f} MB', 'Written {:.0f} MB'),
     'done': ('写入完成！共 {:.0f} MB', 'Done! {:.0f} MB written in total'),
-    'done_tip': ('拔出读卡器，把 TF 卡插进桥接板上电即可。Windows 若提示格式化请点取消。',
+    'done_tip': ('拔出读卡器，把 TF 卡插进Radxa ZERO 3W 主板上电即可。Windows 若提示格式化请点取消。',
                  'Move the TF card into the bridge board and power it up. Click Cancel if Windows asks to format.'),
     'done_title': ('完成', 'Done'),
     'done_msg': ('写入完成！插卡上电即可使用。', 'Write complete! Insert the card and power up.'),
