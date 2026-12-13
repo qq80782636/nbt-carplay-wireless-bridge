@@ -1,5 +1,3 @@
-# NOTE: the encryption key bytes are zeroed in this public copy.
-# The image payload (v74.enc) is NOT part of the repo - it ships inside the release exe.
 # -*- coding: utf-8 -*-
 """NBT wireless CarPlay bridge image one-click writer.
 Encrypted image embedded, decrypted in memory, written straight to physical disk.
@@ -17,12 +15,12 @@ from tkinter import ttk, messagebox
 from Crypto.Cipher import AES
 
 # --- embedded obfuscated key (split+xor, casual-extraction barrier) ---
-_K1 = bytes.fromhex('0000000000000000')
-_K2 = bytes.fromhex('0000000000000000')
-_K3 = bytes.fromhex('0000000000000000')
-_K4 = bytes.fromhex('0000000000000000')
-_K5 = bytes.fromhex('0000000000000000')
-_PAD = bytes.fromhex  # placeholder: key bytes zeroed in the public repo('40' * 8)
+_K1 = bytes.fromhex('51b783bc593db5c1')
+_K2 = bytes.fromhex('40c073cc6a2f85b1')
+_K3 = bytes.fromhex('34df24071c23fe6c')
+_K4 = bytes.fromhex('2e4a9afc2013988d')
+_K5 = bytes.fromhex('241613939461ebaa')
+_PAD = bytes.fromhex('40' * 8)
 
 
 def _key():
@@ -36,74 +34,60 @@ def res_path(name):
 
 
 INTRO_CN = (
-    '【这是什么】\n'
-    'NBT 主机无线 CarPlay 升级方案。本工具把桥接器系统一键写入 TF 卡，\n'
-    '配合Radxa ZERO 3W 主板，让你的车从有线 CarPlay 升级为无线 CarPlay——\n'
-    '比插线更快，冷热启动皆全程无感连接。\n'
+    '【这是什么】NBT 主机无线 CarPlay 升级方案：本工具把桥接器系统一键写入 TF 卡，\n'
+    '配合 Radxa ZERO 3W 主板，有线 CarPlay 升级为无线——比插线更快，冷热启动全程无感。\n'
     '对比有线 CarPlay：音质无延迟、无衰减，体验完全一致。\n'
-    '\n'
     '适用对象：NBT 主机已刷有线 CarPlay 并能正常使用的车友。\n'
-    '经过 74 个版本迭代优化，冷启动速度已快于车机启动！\n'
     '\n'
     '【需要准备】\n'
     '① 瑞莎 Radxa ZERO 3W 迷你主板（有无排针都可以，无 eMMC 版本，可插 TF 卡）\n'
-    '② 品牌高速 TF 卡（推荐 A2）  ③ TF 读卡器\n'
-    '④ USB A to C 数据线（插Radxa ZERO 3W 主板 OTG 口）  ⑤ 3D 打印外壳（可选）\n'
+    '② 品牌高速 TF 卡（推荐 A2）  ③ TF 读卡器  ④ USB A to C 数据线（插OTG口）\n'
+    '⑤ 3D 打印外壳（可选）\n'
     '\n'
     '【怎么刷】\n'
     '① TF 卡插读卡器连电脑  ② 下方选择对应盘符  ③ 点「一键写入」等完成\n'
-    '④ 拔出 TF 卡插进Radxa ZERO 3W 主板（Windows 提示格式化一律点取消）\n'
+    '④ 拔出 TF 卡插进主板（Windows 提示格式化一律点取消）\n'
     '\n'
     '【怎么用】\n'
-    '① Radxa ZERO 3W 主板用 USB A to C 线插车机 USB 口\n'
-    '② 首次使用前：iPhone 设置 → 通用 → CarPlay 车载 → 可用的汽车，忽略旧车\n'
+    '① 主板用 USB A to C 线插车机 USB 口\n'
+    '② 首次使用前：iPhone 设置→通用→CarPlay 车载→可用的汽车，忽略旧车\n'
     '③ 手机蓝牙搜 NBT-CarPlay 配对，按提示连 WiFi，即进无线 CarPlay\n'
-    '④ 之后上车全自动：冷启动约 10 秒连上，比车机开机还快，全程无感\n'
+    '④ 之后上车全自动：冷启动约 8 秒连上，比车机开机还快，全程无感\n'
     '\n'
-    '【注意】写入会清空目标盘全部数据，选错盘后果自负，请核对容量和盘符！\n'
-    '\n'
-    '布拉格原创 · 开源主页 github.com/qq80782636'
+    '【注意】写入会清空目标盘全部数据，选错盘后果自负，请核对容量和盘符！'
 )
 
 INTRO_EN = (
-    '[What is this]\n'
-    'Wireless CarPlay upgrade for BMW NBT head units. This tool writes the\n'
-    'bridge system image to a TF card in one click. Paired with the bridge\n'
-    'board, your wired CarPlay becomes wireless — faster than plugging in,\n'
-    'seamless on both cold and warm starts.\n'
+    '[What is this] Wireless CarPlay upgrade for BMW NBT head units. This tool writes\n'
+    'the bridge system to a TF card in one click. Paired with a Radxa ZERO 3W board,\n'
+    'wired CarPlay becomes wireless — faster than plugging in, seamless cold or warm.\n'
     'vs wired CarPlay: zero audio latency, zero quality loss.\n'
-    '\n'
     'For: NBT owners who already have wired CarPlay working.\n'
-    'After 74 iterations, cold boot is now faster than the head unit itself!\n'
     '\n'
     '[You need]\n'
     '1. Radxa ZERO 3W board (with/without pin header, non-eMMC, TF card slot)\n'
     '2. Brand-name high-speed TF card (A2 recommended)  3. TF card reader\n'
-    '4. USB-A to USB-C cable (plugs into board OTG port)  5. 3D-printed case (optional)\n'
+    '4. USB-A to USB-C cable (into the board OTG port)  5. 3D-printed case (optional)\n'
     '\n'
     '[How to flash]\n'
-    '1. Insert TF card into reader, connect to PC  2. Select the drive below\n'
+    '1. TF card into reader, connect to PC  2. Select the drive below\n'
     '3. Click "Write Now" and wait  4. Move the TF card into the bridge board\n'
     '(If Windows asks to format the card, always click Cancel)\n'
     '\n'
     '[How to use]\n'
     '1. Connect the board to the car USB port via the OTG port\n'
-    '2. First time: iPhone Settings -> General -> CarPlay -> Available Cars,\n'
-    '   forget the old car\n'
+    '2. First time: iPhone Settings -> General -> CarPlay -> Available Cars, forget old car\n'
     '3. Pair Bluetooth with NBT-CarPlay, join WiFi as prompted — wireless CarPlay\n'
-    '4. Afterwards fully automatic: connects in ~10s from cold boot, seamless\n'
+    '4. Afterwards fully automatic: connects in ~8s from cold boot, seamless\n'
     '\n'
-    '[Warning] Writing erases ALL data on the target disk. Double-check the\n'
-    'drive letter and capacity — you are responsible for picking the right disk!\n'
-    '\n'
-    'By Prague (BulaGe) · Open source: github.com/qq80782636'
+    '[Warning] Writing erases ALL data on the target disk. Double-check the drive!'
 )
 
 TR = {
     'title': ('布拉格 NBT 无线CarPlay 桥接器 · 一键写入工具',
               'Prague NBT Wireless CarPlay Bridge · One-Click Writer'),
-    'subtitle': ('无线CarPlay · Radxa ZERO 3W 专用',
-                 'Wireless CarPlay · for Radxa ZERO 3W'),
+    'subtitle': ('无线CarPlay · Radxa ZERO 3W 专用 · 8秒开机稳定版 · 版本号：2026.12.13',
+                 'Wireless CarPlay · for Radxa ZERO 3W · 8s-boot stable · v2026.12.13'),
     'sig': ('布拉格原创 · 开源主页 github.com/qq80782636',
             'By Prague · Open source github.com/qq80782636'),
     'board_cap': ('主板（OTG口已标注）', 'Board (OTG port marked)'),
@@ -200,49 +184,48 @@ class WriterApp:
         self.root = root
         self.lang = 'cn'
         root.configure(bg='#1b1e24')
-        root.geometry('1080x1060')
+        root.geometry('1180x690')
         root.resizable(True, True)
 
         fg = '#e6e6e6'
         dim = '#9aa0a8'
         accent = '#3b82f6'
 
-        toprow = tk.Frame(root, bg='#1b1e24')
-        toprow.pack(fill='x', padx=20, pady=(10, 0))
-        self.lang_btn = tk.Button(toprow, text='EN', command=self.toggle_lang,
+        headrow = tk.Frame(root, bg='#1b1e24')
+        headrow.pack(fill='x', padx=16, pady=(4, 0))
+        self.lang_btn = tk.Button(headrow, text='EN', command=self.toggle_lang,
                                   bg='#2c313a', fg='#cfd3da', font=('Microsoft YaHei UI', 8, 'bold'),
                                   relief='flat', width=4, cursor='hand2')
         self.lang_btn.pack(side='right')
-
-        self.w_title = tk.Label(root, bg='#1b1e24', fg=fg, font=('Microsoft YaHei UI', 15, 'bold'))
-        self.w_title.pack(pady=(4, 4))
-        self.w_sub = tk.Label(root, bg='#1b1e24', fg=dim, font=('Microsoft YaHei UI', 9))
-        self.w_sub.pack()
-        self.w_sig = tk.Label(root, bg='#1b1e24', fg='#6b7280', font=('Microsoft YaHei UI', 8))
-        self.w_sig.pack()
+        self.w_sig = tk.Label(headrow, bg='#1b1e24', fg='#6b7280', font=('Microsoft YaHei UI', 8))
+        self.w_sig.pack(side='right', padx=(0, 10), pady=(3, 0))
+        self.w_title = tk.Label(headrow, bg='#1b1e24', fg=fg, font=('Microsoft YaHei UI', 12, 'bold'))
+        self.w_title.pack(side='left')
+        self.w_sub = tk.Label(headrow, bg='#1b1e24', fg=dim, font=('Microsoft YaHei UI', 8))
+        self.w_sub.pack(side='left', padx=(10, 0), pady=(3, 0))
 
         mid = tk.Frame(root, bg='#1b1e24')
-        mid.pack(fill='x', padx=20, pady=8)
+        mid.pack(fill='x', padx=16, pady=4)
         frame = tk.Frame(mid, bg='#23272f', bd=0)
         frame.pack(side='left', fill='both', expand=True)
         self.w_intro = tk.Label(frame, bg='#23272f', fg='#cfd3da', justify='left',
-                                font=('Microsoft YaHei UI', 9))
-        self.w_intro.pack(padx=12, pady=10, anchor='w')
+                                font=('Microsoft YaHei UI', 8))
+        self.w_intro.pack(padx=10, pady=6, anchor='w')
 
         imgs = tk.Frame(mid, bg='#1b1e24')
-        imgs.pack(side='right', padx=(10, 0))
+        imgs.pack(side='right', padx=(8, 0))
         try:
-            self.bd_img = tk.PhotoImage(file=res_path('board-ui.png'))
-            self.pd_img = tk.PhotoImage(file=res_path('product-ui.png'))
+            self.bd_img = tk.PhotoImage(file=res_path('board-ui-s.png'))
+            self.pd_img = tk.PhotoImage(file=res_path('product-ui-s.png'))
             f1 = tk.Frame(imgs, bg='#1b1e24')
-            f1.pack(pady=(0, 8))
+            f1.pack(side='left', padx=(0, 6))
             tk.Label(f1, image=self.bd_img, bg='#1b1e24', bd=0).pack()
-            self.w_bcap = tk.Label(f1, bg='#1b1e24', fg='#9aa0a8', font=('Microsoft YaHei UI', 8))
+            self.w_bcap = tk.Label(f1, bg='#1b1e24', fg='#9aa0a8', font=('Microsoft YaHei UI', 7))
             self.w_bcap.pack()
             f2 = tk.Frame(imgs, bg='#1b1e24')
-            f2.pack()
+            f2.pack(side='left')
             tk.Label(f2, image=self.pd_img, bg='#1b1e24', bd=0).pack()
-            self.w_pcap = tk.Label(f2, bg='#1b1e24', fg='#9aa0a8', font=('Microsoft YaHei UI', 8))
+            self.w_pcap = tk.Label(f2, bg='#1b1e24', fg='#9aa0a8', font=('Microsoft YaHei UI', 7))
             self.w_pcap.pack()
         except Exception:
             self.w_bcap = self.w_pcap = None
@@ -268,7 +251,7 @@ class WriterApp:
                         lightcolor='#3b82f6', darkcolor='#3b82f6')
 
         row = tk.Frame(root, bg='#1b1e24')
-        row.pack(fill='x', padx=20, pady=(4, 0))
+        row.pack(fill='x', padx=16, pady=(4, 0))
         self.w_target = tk.Label(row, bg='#1b1e24', fg=fg, font=('Microsoft YaHei UI', 10))
         self.w_target.pack(side='left')
         self.disk_var = tk.StringVar()
@@ -290,34 +273,34 @@ class WriterApp:
 
         self.progress = ttk.Progressbar(root, mode='determinate',
                                         style='Horizontal.TProgressbar')
-        self.progress.pack(padx=20, pady=(8, 0), fill='x')
+        self.progress.pack(padx=16, pady=(5, 0), fill='x')
 
-        self.logbox = tk.Text(root, height=3, bg='#101318', fg='#8fd18f', bd=0,
-                              font=('Consolas', 9), state='disabled')
-        self.logbox.pack(padx=20, pady=8, fill='both', expand=True)
+        self.logbox = tk.Text(root, height=2, bg='#101318', fg='#8fd18f', bd=0,
+                              font=('Consolas', 8), state='disabled')
+        self.logbox.pack(padx=16, pady=4, fill='x')
 
         footer = tk.Frame(root, bg='#23272f')
-        footer.pack(padx=20, pady=(0, 10), fill='x')
+        footer.pack(padx=16, pady=(0, 4), fill='x')
         left = tk.Frame(footer, bg='#23272f')
-        left.pack(side='left', padx=12, pady=10)
-        self.w_free = tk.Label(left, bg='#23272f', fg='#e6e6e6', font=('Microsoft YaHei UI', 10, 'bold'))
+        left.pack(side='left', padx=10, pady=5)
+        self.w_free = tk.Label(left, bg='#23272f', fg='#e6e6e6', font=('Microsoft YaHei UI', 9, 'bold'))
         self.w_free.pack(anchor='w')
-        self.w_osite = tk.Label(left, bg='#23272f', fg='#9aa0a8', font=('Microsoft YaHei UI', 9))
-        self.w_osite.pack(anchor='w', pady=(6, 0))
-        self.w_contact = tk.Label(left, bg='#23272f', fg='#9aa0a8', font=('Microsoft YaHei UI', 9))
-        self.w_contact.pack(anchor='w', pady=(2, 0))
-        self.w_scan = tk.Label(left, bg='#23272f', fg='#3b82f6', font=('Microsoft YaHei UI', 9))
-        self.w_scan.pack(anchor='w', pady=(8, 0))
+        self.w_osite = tk.Label(left, bg='#23272f', fg='#9aa0a8', font=('Microsoft YaHei UI', 8))
+        self.w_osite.pack(anchor='w', pady=(3, 0))
+        self.w_contact = tk.Label(left, bg='#23272f', fg='#9aa0a8', font=('Microsoft YaHei UI', 8))
+        self.w_contact.pack(anchor='w', pady=(1, 0))
+        self.w_scan = tk.Label(left, bg='#23272f', fg='#3b82f6', font=('Microsoft YaHei UI', 8))
+        self.w_scan.pack(anchor='w', pady=(3, 0))
 
         self.qrs = tk.Frame(footer, bg='#23272f')
-        self.qrs.pack(side='right', padx=(4, 12), pady=8)
+        self.qrs.pack(side='right', padx=(4, 10), pady=4)
         self._qr_imgs = []
         self.w_caps = {}
         self.qr_items = []
         self.pay_img_label = None
         try:
-            self.pay_cn_img = tk.PhotoImage(file=res_path('qr.png'))
-            self.pay_en_img = tk.PhotoImage(file=res_path('kofiqr.png'))
+            self.pay_cn_img = tk.PhotoImage(file=res_path('qr-s.png'))
+            self.pay_en_img = tk.PhotoImage(file=res_path('kofiqr-s.png'))
         except Exception:
             self.pay_cn_img = self.pay_en_img = None
 
@@ -331,22 +314,22 @@ class WriterApp:
                 img_lbl.pack()
             except Exception:
                 pass
-            cap = tk.Label(f, bg='#23272f', fg='#9aa0a8', font=('Microsoft YaHei UI', 8))
+            cap = tk.Label(f, bg='#23272f', fg='#9aa0a8', font=('Microsoft YaHei UI', 7))
             cap.pack(pady=(2, 0))
             self.w_caps[key] = cap
             self.qr_items.append((key, f, padx))
             return img_lbl
 
-        _qr(self.qrs, 'cap_group', 'groupqr.png')
-        _qr(self.qrs, 'cap_dy', 'dyqr.png')
-        _qr(self.qrs, 'cap_wx', 'wxqr.png')
-        self.pay_img_label = _qr(self.qrs, 'cap_pay', 'qr.png', padx=(30, 6))
+        _qr(self.qrs, 'cap_group', 'groupqr-s.png')
+        _qr(self.qrs, 'cap_dy', 'dyqr-s.png')
+        _qr(self.qrs, 'cap_wx', 'wxqr-s.png')
+        self.pay_img_label = _qr(self.qrs, 'cap_pay', 'qr-s.png', padx=(24, 4))
         if self.pay_img_label is not None and self.pay_cn_img is not None:
             # keep extra refs so swapping images doesn't get gc'd
             self._qr_imgs.extend([self.pay_cn_img, self.pay_en_img])
 
-        self.w_disc = tk.Label(root, bg='#1b1e24', fg='#5a6069', font=('Microsoft YaHei UI', 8))
-        self.w_disc.pack(side='bottom', pady=(0, 6))
+        self.w_disc = tk.Label(root, bg='#1b1e24', fg='#5a6069', font=('Microsoft YaHei UI', 7))
+        self.w_disc.pack(side='bottom', pady=(0, 2))
 
         self.apply_lang()
         self.refresh()
@@ -401,8 +384,8 @@ class WriterApp:
             self.w_contact.pack_forget()
             self.w_scan.pack_forget()
         else:
-            self.w_contact.pack(anchor='w', pady=(2, 0))
-            self.w_scan.pack(anchor='w', pady=(8, 0))
+            self.w_contact.pack(anchor='w', pady=(1, 0))
+            self.w_scan.pack(anchor='w', pady=(3, 0))
 
     def log(self, msg):
         self.logbox.configure(state='normal')

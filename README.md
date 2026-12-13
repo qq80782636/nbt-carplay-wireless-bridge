@@ -4,12 +4,22 @@
 
 
 
-> **Notice (2026-12-13): a new drop-fix release is coming soon** — rebuilt on the proven kernel of the original system for rock-solid stability. Hold off flashing the current release; the new build will be published here within days.
+> **Release v2026.12.13 — the drop-fix build is here**: rock-solid connection (no more drops every few minutes) and cold boot down to ~8 seconds. If you flashed an earlier build, reflash with the new writer below.
 **Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
 **The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
 
 Works with the head-unit-side open source projects: **the Chinese-enhanced edition [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn) is recommended**, and it is also compatible with the original [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto).
+
+## v2026.12.13 — what fixed the drops
+
+The previous image dropped the connection every few minutes. Root causes, all three required:
+
+1. **Missing DHCP service**: the trimmed-down system ran the access point with no DHCP server, so the iPhone never got an IP address on the Wi-Fi link. The CarPlay session could not survive and iOS tore down Wi-Fi about a minute later — every "drop" was the phone rescuing itself. dnsmasq now hands out 10.42.0.x leases.
+2. **Broken service discovery**: the stripped avahi-browse does not support `-k`, so the browsing process exited instantly; handled with a compatibility wrapper.
+3. **Bridge multicast snooping disabled**: `br0` multicast snooping was eating the multicast traffic that mDNS and IPv6 neighbor discovery depend on.
+
+Boot time got a major upgrade too: boot.scr reads the kernel straight from fixed sectors, U-Boot hands over in ~2.2 seconds, and **Bluetooth is up about 8 seconds after power-on** — CarPlay is waiting for you before the head unit even wakes up.
 
 ## One-Click Writer (new, 2026-12-13)
 

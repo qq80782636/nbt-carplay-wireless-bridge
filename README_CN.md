@@ -4,12 +4,22 @@
 
 
 
-> **公告（2026-12-13）：断联修复新版本即将发布** —— 已用原版系统的稳定内核重构，正在实车验证最后阶段。建议暂缓刷写当前版本，新版将在几天内在此发布。
+> **v2026.12.13 正式发布 —— 断联修复版**：连接稳如磐石（不再每隔几分钟掉线），冷启动仅需约 8 秒。刷过旧版的车友请用下方新写入器重新刷写。
 **让老款宝马用上无线 CarPlay** —— 一键写入工具 + 即插即用桥接镜像，把一块 Radxa ZERO 3W 小Radxa ZERO 3W 主板变成无线 CarPlay 桥。
 
 **实际体验：钥匙一解锁，USB 就有电，Radxa ZERO 3W 主板自动开机。等你坐进车里点火，CarPlay 已经直接显示在屏幕上——全程不用掏手机，不用点任何按键。经过 74 个版本迭代优化，冷启动速度快于车机开机，比插线还快。**
 
 配合车机端开源项目使用：**推荐中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)**（仪表中文导航、菜单汉化、按键定制、一键安装），也兼容原版 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)。
+
+## v2026.12.13 断联修复说明
+
+上一版镜像每隔几分钟掉线的根因已定位并修复，三点缺一不可：
+
+1. **补上 DHCP 服务**：精简系统里热点没有分配 IP 的服务，iPhone 连上 WiFi 拿不到地址，CarPlay 会话无法维持，约一分钟后 iOS 主动断开 WiFi——之前所有的"断联"其实是手机拿不到网络后自救。现由 dnsmasq 分配 10.42.0.x 地址。
+2. **修复服务发现**：精简系统的 avahi-browse 不支持 `-k` 参数导致浏览进程秒退，已兼容处理。
+3. **关闭网桥组播嗅探**：`br0` 的 multicast snooping 会掐断 mDNS 与 IPv6 邻居发现的组播流量。
+
+启动速度同步大幅优化：boot.scr 直读固定扇区加载内核，U-Boot 到内核仅需约 2.2 秒，**插电约 8 秒蓝牙就绪**，车机还没起来 CarPlay 已经在等你。
 
 ## 一键写入工具（2026.12.13 全新发布）
 
