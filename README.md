@@ -1,104 +1,99 @@
-# NBT-CarPlay 无线桥接 · 一键写入工具
+# NBT Wireless CarPlay Bridge · One-Click Writer
 
-[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/Lang-English-blue)](README_EN.md)
+[![中文](https://img.shields.io/badge/%F0%9F%87%A8%F0%9F%87%B3%20%E4%B8%AD%E6%96%87%E7%89%88-%E7%82%B9%E8%BF%99%E9%87%8C-red?style=for-the-badge)](README_CN.md) [![English](https://img.shields.io/badge/EN-English-blue?style=for-the-badge)](README.md)
 
-> 🇺🇸 **English version here: [README_EN.md](README_EN.md)**
 
-**让老款宝马用上无线 CarPlay** —— 一键写入工具 + 即插即用桥接镜像，把一块 Radxa ZERO 3W 小Radxa ZERO 3W 主板变成无线 CarPlay 桥。
 
-**实际体验：钥匙一解锁，USB 就有电，Radxa ZERO 3W 主板自动开机。等你坐进车里点火，CarPlay 已经直接显示在屏幕上——全程不用掏手机，不用点任何按键。经过 74 个版本迭代优化，冷启动速度快于车机开机，比插线还快。**
+**Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
-配合车机端开源项目使用：**推荐中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)**（仪表中文导航、菜单汉化、按键定制、一键安装），也兼容原版 [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) 或 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)。
+**The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
 
-## 一键写入工具（2026.12.13 全新发布）
+Works with the head-unit-side open source projects: **the Chinese-enhanced edition [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn) is recommended**, and it is also compatible with the original [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto).
 
-不用解压、不用 Rufus、不用任何第三方软件——**下载一个 exe，选盘，点一下，完事**。
+## One-Click Writer (new, 2026-12-13)
 
-![中文界面](docs/images/writer-cn.png)
-
-- **开箱即用**：镜像已内嵌在程序里，单文件免安装，Win7–Win11 通用
-- **中英双语**：右上角一键切换界面语言
-- **防呆设计**：自动识别 USB 盘、写入前二次确认、全程进度与日志
-- **安全干净**：镜像加密内嵌，内存中解密直写 TF 卡，不在硬盘落任何临时文件
+No extraction, no Rufus, no third-party tools — **download one exe, pick the drive, click once, done**.
 
 ![English UI](docs/images/writer-en.png)
 
-**去 [Releases](../../releases) 下载 `NBT-CarPlay-Bridge-Writer.exe`，右键管理员运行即可。**
+- **Zero setup**: the bridge image is embedded in the program; single portable file, works on Windows 7–11
+- **Bilingual**: switch between Chinese and English with one click (top-right corner)
+- **Safe by design**: auto-detects USB drives, double confirmation before writing, live progress and logs
+- **Clean**: the image is encrypted inside the exe, decrypted in memory and streamed straight to the TF card — nothing ever touches your disk
 
-> 开源说明：写入器完整源码在 [writer/](writer/) 目录。镜像加密密钥已脱敏、镜像文件不随仓库发布——正版镜像只通过 Release 里的官方 exe 分发。
+![中文界面](docs/images/writer-cn.png)
 
-## 支持车型
+**Grab `NBT-CarPlay-Bridge-Writer.exe` from [Releases](../../releases) and run it as administrator.**
 
-搭载 **NBT 主机**（非 NBT EVO）的宝马车型，常见包括：
+> Open-source notes: the full writer source lives in [writer/](writer/). The image encryption key is redacted and the image itself is not part of this repo — genuine images are distributed only through the official exe in Releases.
 
-- 3系 F30/F31/F35（2012–2015）
-- 5系 F10/F11/F18（2013–2016）
-- X3 F25、X5 F15、X1 E84 等同时期 E/F 底盘车型
+## Supported cars
 
-> 前提：车机已刷入 CarPlay 程序（有线已能用）。推荐直接刷中文增强版 [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn)。
+BMW models with the **NBT** head unit (not NBT EVO), commonly:
 
-## 特点
+- 3 Series F30/F31/F35 (2012–2015)
+- 5 Series F10/F11/F18 (2013–2016)
+- X3 F25, X5 F15, X1 E84 and other E/F-chassis cars of the same era
 
-- **快于车机**：冷启动约 10 秒就位，车机自己还没开完机，桥已经准备好了
-- **无感连接**：冷热启动全程自动，上车即连，体验和原厂无线 CarPlay 一致
-- **音质零损耗**：对比有线 CarPlay 无延迟、无衰减，体验完全一致
-- **零配置**：写入 TF 卡插上就用，iPhone 配对一次终身自动连
+> Prerequisite: the head unit already runs wired CarPlay (via the nbt-android-auto project).
 
-## 实测速度（Radxa ZERO 3W + 高速 TF 卡）
+## Highlights
 
-| 项目 | 最新版 | 早期版本 |
+- **Faster than the head unit**: ready in ~10 seconds from power-on — the bridge is up before the iDrive screen finishes booting
+- **Seamless**: fully automatic on cold and warm starts, indistinguishable from factory wireless CarPlay
+- **Zero audio compromise**: no latency, no quality loss compared to wired CarPlay
+- **Zero configuration**: flash the TF card, plug in, pair the iPhone once — automatic forever after
+
+## Measured speed (Radxa ZERO 3W + high-speed TF card)
+
+| Metric | Latest | Early version |
 |---|---|---|
-| 通电 → 蓝牙/热点就位 | **约 10 秒** | 21 秒 |
-| 通电 → CarPlay 画面出现 | 快于车机自身启动，上车即见 | — |
+| Power-on → Bluetooth/hotspot ready | **~10 s** | 21 s |
+| Power-on → CarPlay on screen | Faster than the head unit boot itself | — |
 
-> ⚠️ **TF 卡速度很关键**：请务必使用闪迪/三星等大牌高速卡（认准 A2 / U3 标识），杂牌慢卡会拖慢开机。
+> ⚠️ **TF card speed matters**: use a brand-name high-speed card (look for A2 / U3 ratings). Cheap slow cards will noticeably slow down boot.
 
-## 硬件清单（全部淘宝可买，总价约 200 元）
+## Hardware list (~$30 total)
 
-| 硬件 | 说明 | 参考价 |
-|---|---|---|
-| 瑞莎 Radxa ZERO 3W | 有无排针都可以，无 eMMC 版本，可插 TF 卡 | 约 110–175 元 |
-| TF 卡 | 品牌高速卡（推荐 A2） | 约 20 元 |
-| TF 读卡器 | 写入镜像用 | 约 10 元 |
-| USB A to C 数据线 | 插Radxa ZERO 3W 主板 OTG 口连车机 | 家里一般都有 |
-| 3D 打印外壳 | 可选，美观防呆 | — |
+| Item | Notes |
+|---|---|
+| Radxa ZERO 3W | with or without pin header, non-eMMC version with TF slot |
+| TF card | brand-name high-speed (A2 recommended) |
+| TF card reader | for flashing the image |
+| USB-A to USB-C cable | connects the board's OTG port to the car |
+| 3D-printed case | optional |
 
-## 刷机与使用
+## Flashing & usage
 
-**刷机 3 步：**
-1. TF 卡插读卡器连电脑，打开写入工具（管理员运行）
-2. 下拉选 TF 卡对应盘符，点「一键写入」等完成
-3. 卡插进Radxa ZERO 3W 主板（Windows 提示格式化**一律点取消**）
+**Flash in 3 steps:**
+1. Insert the TF card into a reader connected to your PC, open the writer (as administrator)
+2. Pick the card's drive from the dropdown, click "Write Now" and wait
+3. Move the card into the board (if Windows asks to format the card, **always click Cancel**)
 
-**首次使用 3 步：**
-1. Radxa ZERO 3W 主板用 USB A to C 线插车机 USB 口
-2. iPhone 设置 → 通用 → CarPlay 车载 → 可用的汽车，**忽略旧车**
-3. 蓝牙搜 `NBT-CarPlay` 配对，按提示连 WiFi，即进无线 CarPlay
+**First use in 3 steps:**
+1. Connect the board to the car's USB port via the OTG port
+2. iPhone Settings → General → CarPlay → Available Cars — **forget the old car**
+3. Pair Bluetooth with `NBT-CarPlay`, join WiFi as prompted — wireless CarPlay starts
 
-之后上车全自动，什么都不用管。
+Afterwards everything is automatic.
 
-详细图文教程：[docs/刷机教程.md](docs/刷机教程.md) ｜ 常见问题：[docs/常见问题.md](docs/常见问题.md) ｜ 技术细节：[docs/技术细节.md](docs/技术细节.md)
-
-## 原理
+## How it works
 
 ```
-iPhone 〈蓝牙配对 + WiFi 数据〉 Radxa ZERO 3W 〈USB 模拟有线 CarPlay〉 NBT 车机
+iPhone 〈Bluetooth pairing + WiFi data〉 Radxa ZERO 3W 〈USB emulating wired CarPlay〉 NBT head unit
 ```
 
-Radxa ZERO 3W 主板通过蓝牙向 iPhone 广播 CarPlay 配对信息，iPhone 自动连上Radxa ZERO 3W 主板的 5GHz WiFi 热点后，Radxa ZERO 3W 主板把无线 CarPlay 流量桥接到 USB 网络接口传给车机。对车机来说，效果和插了一根线完全一样。系统基于 Buildroot 手工定制的超精简 Linux（约 50MB），从内核到启动脚本为开机速度逐字节优化。
+The board advertises CarPlay pairing over Bluetooth; the iPhone joins the board's 5GHz WiFi hotspot, and the board bridges wireless CarPlay traffic onto the USB network interface feeding the head unit. To the car, it is indistinguishable from a cable. The system is a hand-crafted, ultra-minimal Buildroot Linux (~50 MB) — kernel and boot scripts optimized byte by byte for boot speed.
 
-## 打赏与支持
+## Support the project
 
-项目开源免费。如果帮到你，欢迎打赏支持持续迭代：
+Free and open source. If it helped you, tips are welcome via [Ko-fi](https://ko-fi.com/80782636).
 
-- 微信/抖音：见写入器界面二维码
-- 海外用户：[Ko-fi](https://ko-fi.com/80782636)
+## Credits
 
-## 致谢
+- [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) — the original NBT CarPlay/Android Auto project, designer of the wireless bridge scheme
+- [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) — Chinese-friendly fork with cluster navigation support
 
-- [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) —— NBT 主机 CarPlay/Android Auto 原版项目，无线桥接方案的设计者
-- [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) —— 支持 CarPlay 仪表导航的中文友好分支
+## Disclaimer & license
 
-## 免责与协议
-
-本项目仅用于学习研究，与宝马官方、Apple 公司无任何关联。刷机有风险，操作需自担。仓库文档与写入器源码以 MIT 协议发布，镜像内各组件遵循其原有开源协议。
+For learning and research only. Not affiliated with BMW or Apple. Flash at your own risk. Documentation and writer source in this repo are MIT-licensed; components inside the image keep their original licenses.
