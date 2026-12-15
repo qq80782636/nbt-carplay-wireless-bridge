@@ -4,7 +4,7 @@
 
 
 
-> **Release v2026.12.14 — the reconnect-fix build**: on top of the drop fixes, this build fixes **reconnecting after a disconnect sometimes hanging on the idle screen (connected but no video)**. The system image was rebuilt from scratch — faster boot, more stable connection. If you flashed an earlier build, reflash with the latest writer below.
+> **Release v2026.12.14 — the stable build**: on top of the drop fixes, this build fixes **reconnecting after a disconnect sometimes hanging on the idle screen (connected but no video)**. The system image was rebuilt from scratch — faster boot, more stable connection. If you flashed an earlier build, reflash with the latest writer below.
 **Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
 **The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
