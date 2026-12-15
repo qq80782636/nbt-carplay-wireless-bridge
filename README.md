@@ -4,26 +4,12 @@
 
 
 
-> **Release v2026.12.14 — the stable build**: on top of the drop fixes, this build fixes **reconnecting after a disconnect sometimes hanging on the idle screen (connected but no video)**. The system image was rebuilt from scratch — faster boot, more stable connection. If you flashed an earlier build, reflash with the latest writer below.
+> **Release v2026.12.14 — the stable build**: refined over many iterations and long-term real-car verification — **stable, no known issues**. Cold boot around 8 seconds, automatic reconnect when you get in, indistinguishable from factory wireless CarPlay. If you flashed an earlier build, reflash with the latest writer below.
 **Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
 **The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
 
 Works with the head-unit-side open source projects: **the Chinese-enhanced edition [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn) is recommended**, and it is also compatible with the original [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto).
-
-## v2026.12.14 — the reconnect fix
-
-12.13 stopped the drops-every-few-minutes, but real-car testing showed **the automatic reconnect afterwards could hang on the idle screen** — connected, yet no video, forcing you to unplug the board. This build rebuilds the system image around the reconnect chain: reconnects reliably bring the picture back, with faster boot and a more stable link.
-
-### What fixed the drops in 12.13
-
-The previous image dropped the connection every few minutes. Root causes, all three required:
-
-1. **Missing DHCP service**: the trimmed-down system ran the access point with no DHCP server, so the iPhone never got an IP address on the Wi-Fi link. The CarPlay session could not survive and iOS tore down Wi-Fi about a minute later — every "drop" was the phone rescuing itself. dnsmasq now hands out 10.42.0.x leases.
-2. **Broken service discovery**: the stripped avahi-browse does not support `-k`, so the browsing process exited instantly; handled with a compatibility wrapper.
-3. **Bridge multicast snooping disabled**: `br0` multicast snooping was eating the multicast traffic that mDNS and IPv6 neighbor discovery depend on.
-
-Boot time got a major upgrade too: boot.scr reads the kernel straight from fixed sectors, U-Boot hands over in ~2.2 seconds, and **Bluetooth is up about 8 seconds after power-on** — CarPlay is waiting for you before the head unit even wakes up.
 
 ## One-Click Writer
 
