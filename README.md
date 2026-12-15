@@ -4,14 +4,18 @@
 
 
 
-> **Release v2026.12.13 — the drop-fix build is here**: rock-solid connection (no more drops every few minutes) and cold boot down to ~8 seconds. If you flashed an earlier build, reflash with the new writer below.
+> **Release v2026.12.14 — the reconnect-fix build**: on top of the drop fixes, this build fixes **reconnecting after a disconnect sometimes hanging on the idle screen (connected but no video)**. The system image was rebuilt from scratch — faster boot, more stable connection. If you flashed an earlier build, reflash with the latest writer below.
 **Wireless CarPlay for classic BMWs** — a one-click writer tool plus a plug-and-play bridge image that turns a Radxa ZERO 3W board into a wireless CarPlay bridge.
 
 **The experience: unlock the car, USB powers up, the board boots. By the time you sit down and start the engine, CarPlay is already on screen — no phone out of your pocket, no buttons pressed. After 74 iterations, cold boot is faster than the head unit itself, faster than plugging in a cable.**
 
 Works with the head-unit-side open source projects: **the Chinese-enhanced edition [nbt-carplay-headunit-cn](https://github.com/qq80782636/nbt-carplay-headunit-cn) is recommended**, and it is also compatible with the original [valinet/nbt-android-auto](https://github.com/valinet/nbt-android-auto) or [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto).
 
-## v2026.12.13 — what fixed the drops
+## v2026.12.14 — the reconnect fix
+
+12.13 stopped the drops-every-few-minutes, but real-car testing showed **the automatic reconnect afterwards could hang on the idle screen** — connected, yet no video, forcing you to unplug the board. This build rebuilds the system image around the reconnect chain: reconnects reliably bring the picture back, with faster boot and a more stable link.
+
+### What fixed the drops in 12.13
 
 The previous image dropped the connection every few minutes. Root causes, all three required:
 
@@ -21,7 +25,7 @@ The previous image dropped the connection every few minutes. Root causes, all th
 
 Boot time got a major upgrade too: boot.scr reads the kernel straight from fixed sectors, U-Boot hands over in ~2.2 seconds, and **Bluetooth is up about 8 seconds after power-on** — CarPlay is waiting for you before the head unit even wakes up.
 
-## One-Click Writer (new, 2026-12-13)
+## One-Click Writer
 
 No extraction, no Rufus, no third-party tools — **download one exe, pick the drive, click once, done**.
 
@@ -34,7 +38,7 @@ No extraction, no Rufus, no third-party tools — **download one exe, pick the d
 
 ![中文界面](docs/images/writer-cn.png)
 
-**Grab `NBT-CarPlay-Bridge-Writer.exe` from [Releases](../../releases) and run it as administrator.**
+**Grab the latest writer exe from [Releases](../../releases) and run it as administrator.**
 
 > Open-source notes: the full writer source lives in [writer/](writer/). The image encryption key is redacted and the image itself is not part of this repo — genuine images are distributed only through the official exe in Releases.
 
